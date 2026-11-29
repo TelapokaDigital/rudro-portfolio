@@ -35,70 +35,79 @@ section{padding:180px 0}
 /* hero */
 #hero{min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:48px 0 40px}
 .hero-top{display:flex;justify-content:space-between;align-items:center}
-#soundBtn{background:none;border:1px solid var(--line);color:var(--ink);font-family:"IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.18em;font-size:11px;padding:10px 16px;cursor:pointer;border-radius:999px}
-#soundBtn.on{color:var(--orange);border-color:var(--orange)}
-.flap{display:flex;flex-wrap:wrap;gap:6px;margin:56px 0 28px}
-.flap .tile{background:#0d0d0e;border:1px solid #1c1c1c;min-width:.62em;text-align:center;font-family:"Bebas Neue",sans-serif;font-size:clamp(38px,11.5vw,196px);line-height:1;padding:.02em .06em .08em;position:relative;color:#fff}
+#soundBtn{background:none;border:0;color:var(--grey);font-family:"IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.18em;font-size:11px;padding:0;cursor:pointer}
+#soundBtn.on{color:var(--orange)}
+.flap{display:flex;flex-wrap:nowrap;gap:2px;margin:56px 0 28px}
+.flap .tile{background:#0d0d0e;border:1px solid #1c1c1c;min-width:.42em;text-align:center;font-family:"Bebas Neue",sans-serif;font-size:clamp(38px,10.8vw,200px);line-height:1;padding:.02em .02em .08em;position:relative;color:#fff}
 .flap .tile::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#000}
 .flap .tile.scrambling{color:var(--orange)}
-.flap .word{display:flex;gap:6px;margin-right:.35em}
-.role{font-family:"IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.18em;font-size:12px;color:var(--grey)}
-.role b{color:var(--orange);font-weight:500}
-.lead{font-size:17px;color:#b9b9b3;max-width:600px;margin-top:22px}
-.pill{display:inline-block;margin-top:34px;border:1px solid #f5f5f2;border-radius:999px;padding:13px 26px;font-family:"IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.18em;font-size:11px;color:#fff;transition:.2s}
+.flap .word{display:flex;gap:2px;margin-right:.3em;flex-wrap:nowrap}
+.role{font-family:"Bebas Neue",sans-serif;font-size:clamp(32px,3.4vw,55px);line-height:1;text-transform:uppercase;letter-spacing:.02em;color:var(--grey);margin-top:8px}
+.role b{color:var(--grey);font-weight:400}
+.lead{font-family:"IBM Plex Mono",monospace;font-size:13px;line-height:1.9;color:#b9b9b3;max-width:470px;margin-top:22px}
+.pill{display:inline-block;margin-top:34px;border:1px solid #f5f5f2;border-radius:0;padding:12px 22px;font-family:"IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.18em;font-size:11px;color:#fff;transition:.2s}
 .pill:hover{border-color:var(--orange);color:var(--orange)}
-.hero-bottom{margin-top:60px}
+.hero-bottom{margin-top:60px;text-align:right}
+.hero-bottom span{border:1px solid var(--line);padding:8px 12px;display:inline-block}
 /* section heads */
 .sec-head{margin-bottom:64px}
 .sec-head h2{font-size:clamp(56px,6vw,80px);margin-top:14px}
-.sec-head .right{float:right;max-width:340px;text-align:right;color:var(--grey);font-family:"IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.14em;font-size:11px;line-height:1.8}
+.sec-head .right{max-width:340px;text-align:left;color:var(--grey);font-family:"IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.14em;font-size:11px;line-height:1.8;margin-top:14px}
 /* signals */
 .signals{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 .sig{background:var(--panel);border:1px solid var(--line);padding:24px;min-height:215px;display:block;transition:.2s}
 .sig:hover{border-color:var(--orange)}
 .sig:hover h3{color:var(--orange)}
 .sig .top{display:flex;justify-content:space-between;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;color:var(--grey);text-transform:uppercase}
-.sig h3{font-size:34px;margin:28px 0 12px}
-.sig .rule{width:32px;height:3px;background:var(--orange);margin-bottom:14px;transition:width .25s}
-.sig:hover .rule{width:100%}
-.sig p{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;color:var(--grey);line-height:1.8;text-transform:uppercase}
+.sig h3{font-size:36px;margin:28px 0 12px}
+.sig .rule{width:50px;height:3px;background:var(--orange);margin-bottom:14px}
+.sig p{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;color:var(--grey);line-height:1.8}
 /* work */
 .work{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .work .col2{margin-top:90px}
 .wcard{position:relative;display:block;background:var(--panel);border:1px solid var(--line);padding:28px;min-height:200px;overflow:hidden;transition:.2s;margin-bottom:24px}
 .wcard.tall{min-height:430px}
-.wcard::before{content:attr(data-bg);position:absolute;right:-10px;bottom:-60px;font-family:"Bebas Neue",sans-serif;font-size:280px;line-height:1;color:#1a1a1a;opacity:.55;pointer-events:none}
+.wcard.bg-bb{background:linear-gradient(160deg,rgba(30,77,43,.55),rgba(6,6,6,.92) 60%),radial-gradient(circle at 80% 20%,rgba(201,162,39,.35),transparent 55%),#0d1a10}
+.wcard.bg-pa{background:linear-gradient(160deg,rgba(60,60,90,.5),rgba(6,6,6,.92) 60%),radial-gradient(circle at 20% 80%,rgba(120,140,255,.3),transparent 55%),#101018}
+.wcard.bg-ct{background:linear-gradient(160deg,rgba(120,60,20,.45),rgba(6,6,6,.92) 60%),radial-gradient(circle at 80% 80%,rgba(249,116,21,.28),transparent 55%),#180e06}
+.wcard.bg-rp{background:linear-gradient(160deg,rgba(40,40,40,.6),rgba(6,6,6,.92) 60%),radial-gradient(circle at 50% 0%,rgba(255,255,255,.14),transparent 55%),#111}
+.wcard p,.wcard .ext{opacity:0;transition:opacity .25s}
+.wcard:hover p,.wcard:hover .ext{opacity:1}
+@media(hover:none){.wcard p,.wcard .ext{opacity:1}}
 .wcard:hover{border-color:var(--orange)}
 .wcard:hover h3{color:var(--orange)}
 .wcard .cat{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--grey)}
 .wcard h3{font-size:52px;margin:18px 0 12px;position:relative}
 .wcard p{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey);line-height:1.9;max-width:330px;position:relative}
 .wcard .ext{margin-top:22px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);position:relative}
-.wcard .idx{position:absolute;right:24px;bottom:20px;font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--orange);letter-spacing:.14em}
+.wcard .idx{position:absolute;right:24px;bottom:20px;font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--grey);letter-spacing:.14em}
 /* principles */
 .prin{padding:130px 0}
 .prin .lbl{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--grey)}
-.prin h3{font-size:clamp(56px,7vw,88px);margin:16px 0 20px}
+.prin h3{font-size:clamp(56px,7vw,85px);margin:16px 0 20px}
 .prin h3 span{background:var(--orange);color:#000;padding:2px 12px;display:inline-block}
-.prin p{color:var(--grey);font-size:14px;max-width:500px}
+.prin p{font-family:"IBM Plex Mono",monospace;color:var(--grey);font-size:12px;line-height:1.9;max-width:500px}
+.prin .rule{width:190px;height:1px;background:#333;margin-top:24px}
+.prin.right .rule{margin-left:auto}
 .prin.right{text-align:right}
 .prin.right p{margin-left:auto}
 /* contact */
 .contact-grid{display:grid;grid-template-columns:35% 60%;gap:5%}
-.cbtn{display:flex;align-items:center;gap:14px;border:1px solid var(--line);padding:0 20px;height:48px;margin-bottom:12px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;transition:.2s}
+.cbtns{display:flex;flex-wrap:wrap;gap:12px}
+.cbtn{display:flex;align-items:center;gap:10px;border:1px solid var(--line);padding:0 18px;height:48px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;transition:.2s;white-space:nowrap}
 .cbtn:hover{border-color:var(--orange);color:var(--orange)}
 .cbtn span{color:var(--grey)}
 .direct{margin-top:34px;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;color:var(--ink);word-break:break-all}
-form{background:var(--panel);border:1px solid var(--line);padding:32px}
+form{background:var(--panel);border:1px solid var(--line);padding:28px}
 form .row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 label{display:block;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);margin-bottom:8px}
 input,textarea{width:100%;background:transparent;border:1px solid var(--line);color:var(--ink);font:inherit;padding:14px;margin-bottom:22px}
 input:focus,textarea:focus{outline:2px solid var(--orange);outline-offset:2px;border-color:var(--orange)}
-textarea{min-height:130px;resize:vertical}
-.submit{background:var(--orange);color:#000;border:0;border-radius:999px;padding:14px 30px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;float:right}
-.submit:hover{opacity:.85}
+textarea{min-height:90px;resize:vertical}
+.submit{background:transparent;color:#fff;border:1px solid #f5f5f2;border-radius:0;padding:12px 24px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;float:left}
+.submit:hover{border-color:var(--orange);color:var(--orange)}
 /* credits */
-.credits-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:24px;margin-top:48px}
+.credits-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:24px;margin-top:48px;max-width:1100px}
 .credits-grid h4{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;font-weight:400}
 .credits-grid p{font-size:13px;color:var(--ink);line-height:1.9}
 footer{border-top:1px solid var(--line);padding:26px 0 34px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
@@ -107,7 +116,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px;display:flex;justify
  main{padding:0 22px}#rail{display:none}section{padding:110px 0}
  #cursor{display:none}
  #hero{padding-top:24px;min-height:auto}
- .flap{gap:4px;margin:36px 0 22px}
+ .flap{flex-wrap:wrap;gap:4px;margin:36px 0 22px}
  .flap .word{gap:4px;margin-right:.2em}
  .flap .tile{font-size:clamp(34px,10.5vw,88px);min-width:.58em}
  .role{font-size:11px;line-height:2}
@@ -140,15 +149,12 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px;display:flex;justify
 
 <main>
   <section id="hero">
-    <div class="hero-top">
-      <span class="mono"><span class="o">●</span> MD RATIN AHMED RUDRO</span>
-      <button id="soundBtn" type="button">Sound: Off</button>
-    </div>
     <div>
       <div class="flap" id="flap" aria-label="MD Ratin Ahmed Rudro"></div>
-      <p class="role"><b>Software Developer</b> &nbsp;·&nbsp; Founder — Brikho Bazar</p>
+      <button id="soundBtn" type="button">🔇 Sound: Off</button>
+      <p class="role">Software Developer &amp; Founder — Brikho Bazar</p>
       <p class="lead">Hi! I&rsquo;m Rudro, a software developer in Ashulia, Savar, Dhaka. I build web &amp; mobile products, and I&rsquo;m growing Brikho Bazar — my online plant-selling business.</p>
-      <a class="pill" href="#work">View Work ↓</a>
+      <a class="pill" href="#work">View Work ↗</a>
     </div>
     <div class="hero-bottom"><span class="mono">v.2.0 Beta / Portfolio 2026</span></div>
   </section>
@@ -174,12 +180,12 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px;display:flex;justify
     </div>
     <div class="work">
       <div>
-        <a class="wcard tall tick" href="#contact" data-bg="BB"><span class="cat">Online Shop · 2026</span><h3>Brikho Bazar</h3><p>Online plant-selling business — brand, shop and launch. Bringing nature closer to you.</p><span class="ext">↗ View Project</span><span class="idx">/ 01</span></a>
-        <a class="wcard tick" href="#contact" data-bg="PA"><span class="cat">Platform · 2026</span><h3>Pashe Achi</h3><p>Creator appreciation platform — profiles, tips and discovery.</p><span class="ext">↗ View Project</span><span class="idx">/ 03</span></a>
+        <a class="wcard tall tick bg-bb" href="#contact"><span class="cat">Online Shop · 2026</span><h3>Brikho Bazar</h3><p>Online plant-selling business — brand, shop and launch. Bringing nature closer to you.</p><span class="ext">↗ View Project</span><span class="idx">01</span></a>
+        <a class="wcard tick bg-pa" href="#contact"><span class="cat">Platform · 2026</span><h3>Pashe Achi</h3><p>Creator appreciation platform — profiles, tips and discovery.</p><span class="ext">↗ View Project</span><span class="idx">03</span></a>
       </div>
       <div class="col2">
-        <a class="wcard tick" href="#contact" data-bg="CT"><span class="cat">Tool · 2026</span><h3>Cash &amp; Bkash Tracker</h3><p>A simple tracker for cash &amp; Bkash collections among friends.</p><span class="ext">↗ View Project</span><span class="idx">/ 02</span></a>
-        <a class="wcard tall tick" href="#contact" data-bg="RP"><span class="cat">Portfolio · 2026</span><h3>Rudro Portfolio</h3><p>This site — dark, split-flap, built with HTML, CSS and JavaScript, hosted on Vercel.</p><span class="ext">↗ View Project</span><span class="idx">/ 04</span></a>
+        <a class="wcard tick bg-ct" href="#contact"><span class="cat">Tool · 2026</span><h3>Cash &amp; Bkash Tracker</h3><p>A simple tracker for cash &amp; Bkash collections among friends.</p><span class="ext">↗ View Project</span><span class="idx">02</span></a>
+        <a class="wcard tall tick bg-rp" href="#contact"><span class="cat">Portfolio · 2026</span><h3>Rudro Portfolio</h3><p>This site — dark, split-flap, built with HTML, CSS and JavaScript, hosted on Vercel.</p><span class="ext">↗ View Project</span><span class="idx">04</span></a>
       </div>
     </div>
   </section>
@@ -189,21 +195,22 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px;display:flex;justify
       <span class="mono"><span class="o">02 / Principles</span></span>
       <h2>How I Work</h2>
     </div>
-    <div class="prin left"><span class="lbl">01 / Human</span><h3>Human <span>Centered Design</span></h3><p>Start with the person using it. Test, listen and refine until it feels simple and right.</p></div>
-    <div class="prin right"><span class="lbl">02 / Systems</span><h3>Systems <span>Thinking</span></h3><p>Design the logic, not just the layout. Build patterns that keep working as the product grows.</p></div>
-    <div class="prin left"><span class="lbl">03 / Engineering</span><h3>Engineering <span>Precision</span></h3><p>Clean code and careful details. Every pixel and every interaction, done properly.</p></div>
-    <div class="prin right"><span class="lbl">04 / Visual</span><h3>Visual <span>Clarity</span></h3><p>Clear communication, no noise. Minimal, purposeful and intentional — every time.</p></div>
+    <div class="prin left"><span class="lbl">01 / Human</span><h3><span>Human</span><br>Centered Design</h3><p>Start with the person using it. Test, listen and refine until it feels simple and right.</p><div class="rule"></div></div>
+    <div class="prin right"><span class="lbl">02 / Systems</span><h3><span>Systems</span><br>Thinking</h3><p>Design the logic, not just the layout. Build patterns that keep working as the product grows.</p><div class="rule"></div></div>
+    <div class="prin left"><span class="lbl">03 / Engineering</span><h3><span>Engineering</span><br>Precision</h3><p>Clean code and careful details. Every pixel and every interaction, done properly.</p><div class="rule"></div></div>
+    <div class="prin right"><span class="lbl">04 / Visual</span><h3><span>Visual</span><br>Clarity</h3><p>Clear communication, no noise. Minimal, purposeful and intentional — every time.</p><div class="rule"></div></div>
   </section>
 
   <section id="contact" class="reveal">
     <div class="sec-head">
       <span class="mono"><span class="o">03 / Contact</span></span>
       <h2>Get in Touch</h2>
+      <p class="lead" style="max-width:520px">Got a project, a plant shop idea, or a business to build? Tell me about it — I&rsquo;d love to hear what you&rsquo;re working on.</p>
     </div>
     <div class="contact-grid">
       <div>
         <span class="mono">Connect</span>
-        <div style="margin-top:18px">
+        <div class="cbtns" style="margin-top:18px">
           <a class="cbtn tick" href="mailto:ratinahmedrudro@gmail.com"><span>✉</span> Email</a>
           <a class="cbtn tick" href="https://github.com/TelapokaDigital" target="_blank" rel="noopener"><span>⌘</span> GitHub</a>
           <a class="cbtn tick" href="tel:+8801581959787"><span>☏</span> Phone — 01581-959787</a>
@@ -281,7 +288,7 @@ function tick(){
   }catch(e){}
 }
 const sb=document.getElementById("soundBtn");
-sb.addEventListener("click",()=>{soundOn=!soundOn;sb.textContent=soundOn?"Sound: On":"Sound: Off";sb.classList.toggle("on",soundOn);tick();});
+sb.addEventListener("click",()=>{soundOn=!soundOn;sb.textContent=soundOn?"🔊 Sound: On":"🔇 Sound: Off";sb.classList.toggle("on",soundOn);tick();});
 document.querySelectorAll(".tick").forEach(el=>el.addEventListener("mouseenter",tick));
 // Custom cursor disc
 const cur=document.getElementById("cursor");let cx=innerWidth/2,cy=innerHeight/2,tx=cx,ty=cy;
