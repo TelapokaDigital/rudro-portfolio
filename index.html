@@ -40,7 +40,7 @@ section{padding:180px 0}
 .flap{display:flex;flex-wrap:nowrap;gap:2px;margin:56px 0 28px}
 .flap .tile{background:#0d0d0e;border:1px solid #1c1c1c;min-width:.42em;text-align:center;font-family:"Bebas Neue",sans-serif;font-size:clamp(38px,10.8vw,200px);line-height:1;padding:.02em .02em .08em;position:relative;color:#fff}
 .flap .tile::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#000}
-.flap .tile.scrambling{color:var(--orange)}
+.flap .tile.scrambling{color:var(--orange);background:#3a2a18}
 .flap .word{display:flex;gap:2px;margin-right:.3em;flex-wrap:nowrap}
 .role{font-family:"Bebas Neue",sans-serif;font-size:clamp(32px,3.4vw,55px);line-height:1;text-transform:uppercase;letter-spacing:.02em;color:var(--grey);margin-top:8px}
 .role b{color:var(--grey);font-weight:400}
@@ -51,7 +51,11 @@ section{padding:180px 0}
 .hero-bottom span{border:1px solid var(--line);padding:8px 12px;display:inline-block}
 /* section heads */
 .sec-head{margin-bottom:64px}
-.sec-head h2{font-size:clamp(56px,6vw,80px);margin-top:14px}
+.sec-head h2{font-size:clamp(56px,6vw,80px);margin-top:14px;position:relative}
+.reveal.in .sec-head h2::after{content:"";position:absolute;inset:0;background:var(--orange);transform-origin:left;animation:wipe .6s .1s ease forwards;pointer-events:none}
+@keyframes wipe{to{transform:scaleX(0);transform-origin:right}}
+.prin h3{position:relative}
+.reveal.in .prin h3::after{content:"";position:absolute;inset:0;background:var(--orange);transform-origin:left;animation:wipe .6s .1s ease forwards;pointer-events:none}
 .sec-head .right{max-width:340px;text-align:left;color:var(--grey);font-family:"IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.14em;font-size:11px;line-height:1.8;margin-top:14px}
 /* signals */
 .signals{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
@@ -130,8 +134,11 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px;display:flex;justify
  .wcard::before{font-size:150px;bottom:-40px}
  .sig h3{font-size:30px}
  form{padding:20px}
- .submit{float:none;width:100%}
- .signals{grid-template-columns:1fr}.work{grid-template-columns:1fr}.work .col2{margin-top:0}
+ .submit{float:none;width:100%;border-radius:999px;text-align:center}
+ .signals{grid-template-columns:1fr}
+ .signals{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding-bottom:8px}
+ .sig{flex:0 0 85%;scroll-snap-align:start;min-height:260px}
+ .work{grid-template-columns:1fr}.work .col2{margin-top:0}
  .contact-grid{grid-template-columns:1fr}form{margin-top:36px}
  .credits-grid{grid-template-columns:1fr 1fr}.prin.right{text-align:left}.prin.right p{margin-left:0}
  .sec-head .right{float:none;text-align:left;margin-top:16px}form .row{grid-template-columns:1fr}
@@ -197,8 +204,8 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px;display:flex;justify
     </div>
     <div class="prin left"><span class="lbl">01 / Human</span><h3><span>Human</span><br>Centered Design</h3><p>Start with the person using it. Test, listen and refine until it feels simple and right.</p><div class="rule"></div></div>
     <div class="prin right"><span class="lbl">02 / Systems</span><h3><span>Systems</span><br>Thinking</h3><p>Design the logic, not just the layout. Build patterns that keep working as the product grows.</p><div class="rule"></div></div>
-    <div class="prin left"><span class="lbl">03 / Engineering</span><h3><span>Engineering</span><br>Precision</h3><p>Clean code and careful details. Every pixel and every interaction, done properly.</p><div class="rule"></div></div>
-    <div class="prin right"><span class="lbl">04 / Visual</span><h3><span>Visual</span><br>Clarity</h3><p>Clear communication, no noise. Minimal, purposeful and intentional — every time.</p><div class="rule"></div></div>
+    <div class="prin left"><span class="lbl">03 / Engineering</span><h3>Engineering<br><span>Precision</span></h3><p>Clean code and careful details. Every pixel and every interaction, done properly.</p><div class="rule"></div></div>
+    <div class="prin right"><span class="lbl">04 / Visual</span><h3>Visual<br><span>Clarity</span></h3><p>Clear communication, no noise. Minimal, purposeful and intentional — every time.</p><div class="rule"></div></div>
   </section>
 
   <section id="contact" class="reveal">
