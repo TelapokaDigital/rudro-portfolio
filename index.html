@@ -263,18 +263,19 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px;display:flex;justify
 
 <script>
 // Split-flap hero
-const words=[["M","D"," ","R","A","T","I","N"],["A","H","M","E","D"," ","R","U","D","R","O"]];
+const words=[["MD","RATIN"],["AHMED","RUDRO"]];
 const chars="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
 const flap=document.getElementById("flap");
 const tiles=[];
 words.forEach(w=>{
-  const wd=document.createElement("span");wd.className="word";
-  w.forEach(ch=>{
-    if(ch===" "){wd.style.marginRight=".35em";return;}
-    const t=document.createElement("span");t.className="tile scrambling";t.textContent=chars[Math.floor(Math.random()*chars.length)];t.dataset.final=ch;
-    wd.appendChild(t);tiles.push(t);
+  w.forEach(sub=>{
+    const wd=document.createElement("span");wd.className="word";
+    [...sub].forEach(ch=>{
+      const t=document.createElement("span");t.className="tile scrambling";t.textContent=chars[Math.floor(Math.random()*chars.length)];t.dataset.final=ch;
+      wd.appendChild(t);tiles.push(t);
+    });
+    flap.appendChild(wd);
   });
-  flap.appendChild(wd);
 });
 tiles.forEach((t,i)=>{
   let n=0;
