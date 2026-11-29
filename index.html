@@ -38,7 +38,7 @@ section{padding:180px 0}
 #soundBtn{background:none;border:1px solid var(--line);color:var(--ink);font-family:"IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.18em;font-size:11px;padding:10px 16px;cursor:pointer;border-radius:999px}
 #soundBtn.on{color:var(--orange);border-color:var(--orange)}
 .flap{display:flex;flex-wrap:wrap;gap:6px;margin:56px 0 28px}
-.flap .tile{background:#0d0d0e;border:1px solid #1c1c1c;min-width:.62em;text-align:center;font-family:"Bebas Neue",sans-serif;font-size:clamp(88px,15vw,196px);line-height:1;padding:.02em .06em .08em;position:relative;color:#fff}
+.flap .tile{background:#0d0d0e;border:1px solid #1c1c1c;min-width:.62em;text-align:center;font-family:"Bebas Neue",sans-serif;font-size:clamp(38px,11.5vw,196px);line-height:1;padding:.02em .06em .08em;position:relative;color:#fff}
 .flap .tile::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#000}
 .flap .tile.scrambling{color:var(--orange)}
 .flap .word{display:flex;gap:6px;margin-right:.35em}
@@ -105,12 +105,28 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px;display:flex;justify
 @media(max-width:1100px){.signals{grid-template-columns:1fr 1fr}.credits-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:760px){
  main{padding:0 22px}#rail{display:none}section{padding:110px 0}
+ #cursor{display:none}
+ #hero{padding-top:24px;min-height:auto}
+ .flap{gap:4px;margin:36px 0 22px}
+ .flap .word{gap:4px;margin-right:.2em}
+ .flap .tile{font-size:clamp(34px,10.5vw,88px);min-width:.58em}
+ .role{font-size:11px;line-height:2}
+ .lead{font-size:15px}
+ .sec-head h2{font-size:clamp(42px,12vw,64px)}
+ .prin h3{font-size:clamp(40px,11vw,64px)}
+ .prin{padding:70px 0}
+ .wcard{padding:22px;min-height:180px}
+ .wcard.tall{min-height:280px}
+ .wcard h3{font-size:38px}
+ .wcard::before{font-size:150px;bottom:-40px}
+ .sig h3{font-size:30px}
+ form{padding:20px}
+ .submit{float:none;width:100%}
  .signals{grid-template-columns:1fr}.work{grid-template-columns:1fr}.work .col2{margin-top:0}
  .contact-grid{grid-template-columns:1fr}form{margin-top:36px}
  .credits-grid{grid-template-columns:1fr 1fr}.prin.right{text-align:left}.prin.right p{margin-left:0}
  .sec-head .right{float:none;text-align:left;margin-top:16px}form .row{grid-template-columns:1fr}
-}
-</style>
+}</style>
 </head>
 <body>
 <div id="cursor"></div>
